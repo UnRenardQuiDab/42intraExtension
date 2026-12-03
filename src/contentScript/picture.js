@@ -1,7 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { Image } from "antd";
-import browserAPI from '../browserAPI';
 
 const images = document.querySelectorAll('.bg-image-item');
 
@@ -33,11 +32,14 @@ const App = ({url}) => {
 	
 };
 
-browserAPI.storage.local.get(['token', 'login', 'maxAge'], function(result) {
-	if (result.token && result.login && new Date(parseInt(result.maxAge)) > Date.now())
-		images.forEach((image) => {
-			image.style.padding = '0';
-			image.style.display = 'flex';
-			ReactDOM.render(<App url={image.style.backgroundImage.slice(5, -2)} />, image);
-		});
+images.forEach((image) => {
+  const match = /^url\(["']?(.*?)["']?\)$/.exec(image.style.backgroundImage);
+  if (!match || !match[1]) return;
+  try {
+    const url = new URL(match[1], document.baseURI);
+    if (!['http:', 'https:'].includes(url.protocol)) return;
+    image.style.padding = '0';
+    image.style.display = 'flex';
+    ReactDOM.render(<App url={url.href} />, image);
+  } catch { /* Ignore invalid image URLs. */ }
 });

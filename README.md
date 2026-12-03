@@ -1,119 +1,36 @@
-# 🎓 42 Intra Tools
+# 42 Intra Tools
 
-This repository contains a Web extension and a backend API designed to improve your interaction with the 42 school intranet.
+A standalone browser extension that enhances supported 42 Intra pages. No separate extension account or OAuth login is required; sign in to Intra in your browser to access authenticated website data.
 
-## 🚀 Why This Project?
+- Preview profile pictures.
+- Look for evaluation slots within a selected time range. Slot detection sends notifications and does **not** book evaluations; enable browser notifications for the extension.
 
-The 42 Intra Tools is focused on making the 42 intranet more user-friendly and efficient. 
-
-> [!NOTE]
->
-> Evaluation slots will no longer be automatically booked.  
-> Instead, you'll receive a notification as soon as a slot becomes available.  
-> 👉 Make sure to **enable notifications** on [projects.intra.42.fr](https://projects.intra.42.fr/) to stay informed!
-
-
-- 📊 **Current Features**:  
-  - Improved visualization of log times, making it easier for you to track your progress and manage your time.  
-  - Automatic slot lookup based on a given time range, with notifications when a slot becomes available.
-  - Click on profile pictures to view them in full screen, providing a better user experience.  
-
-- 🛠️ **Future Plans**:  
-  The goal is to continually add small, meaningful features that enhance various aspects of the intranet. This suite aims to evolve into a comprehensive toolset that makes the 42 intranet better for everyone.  
-
-## 🗂️ What's Inside?
-
-This repository is divided into two main parts:
-
-- **ext/**: The Web extension that enhances your 42 intranet experience.
-- **api/**: The backend API built with Express, providing data and services to the extension.
-
-## 📥 Download
+## Download
 
 - [Chrome Web Store](https://chromewebstore.google.com/detail/42-intratools/hmffgknhokibmhbfhmfgfknpcjgeclgo)
-- [Firefox](https://github.com/UnRenardQuiDab/42intraExtension/releases)
+- [Firefox releases](https://github.com/UnRenardQuiDab/42intraExtension/releases)
 
-## 🛠️ Getting Started
+## Build and install
 
-### Prerequisites
+Use Node.js 20 and npm from the repository root:
 
-Ensure you have these installed before getting started:
+```sh
+npm ci
+npm run build:chrome
+# or
+npm run build:firefox
+```
 
-- [Node.js](https://nodejs.org/)
-- [npm](https://www.npmjs.com/)
+Each build replaces `dist/` with the selected browser's extension. In Chrome, open `chrome://extensions/`, enable Developer mode, select **Load unpacked**, and choose `dist/`. In Firefox, open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `dist/manifest.json`.
 
-### Installation Guide
+`npm run sources` creates a source archive without deleting local files.
 
-#### 1. Setting Up the Web Extension
+## Firefox releases and updates
 
-1. Open a terminal and navigate to the `ext` directory:
-   ```bash
-   cd ext
-   ```
+Signed Firefox XPI files are distributed through GitHub Releases. The extension's update metadata is published as the root `updates.json` on the main branch. Before a release, verify the add-on ID against the published signed XPI, update both manifests and metadata consistently, and add an update entry only after its signed XPI exists in a release.
 
-2. Install the required dependencies:
-   ```bash
-   npm install
-   ```
+Existing Firefox installations continue to use the old update URL until they receive a migration release. If that URL cannot serve one, users must install the new signed XPI manually.
 
-3. Optionally, modify the API URL in the `config.js` file to match your backend setup.
+## License
 
-4. Build the extension for deployment:
-
-   - for Chrome
-   ```bash
-   npm run build:chrome
-   ```
-   
-   - for Firefox
-   ```bash
-   npm run build:firefox
-   ```
-
-5. Load the extension
-
-   - into Chrome:
-      - Open `chrome://extensions/`.
-      - Enable "Developer mode" at the top right.
-      - Click "Load unpacked" and select the `ext/dist` folder.
-   - into Firefox:
-      - Open `about:debugging#/runtime/this-firefox`.
-      - Click "Load Temporary Add-on" and select the `ext/dist` folder.
-
-#### 2. Setting Up the Backend API
-
-1. Navigate to the `api` directory:
-   ```bash
-   cd api
-   ```
-
-2. Create a `.env` file in the `api` directory with the following content:
-   ```env
-	CLIENT_ID=<your client id>
-	CLIENT_SECRET=<your client secret>
-	CALLBACK_URL=http://localhost:3000/auth/42/callback
-   CHROME_EXTENSION_ID=
-   FIREFOX_EXTENSION_ID=
-   ```
-
-3. Install the necessary dependencies:
-   ```bash
-   npm install
-   ```
-
-4. Start the Express server:
-   ```bash
-   npm start
-   ```
-
-## 🌐 Contributing
-
-We welcome contributions from everyone! Whether it's a bug fix, new feature, or even a typo correction, feel free to fork this repository, make your changes, and submit a pull request.
-
-## 📜 License
-
-This project is licensed under the MIT License, so feel free to use and modify it as you see fit!
-
----
-
-Happy coding! 🎉
+MIT

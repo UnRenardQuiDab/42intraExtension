@@ -1,3 +1,0 @@
-module.exports = {
-	tokenDuration: 3600 * 24 * 30, // 30 days
-}

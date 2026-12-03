@@ -8,7 +8,6 @@ const manifestFileName = process.env.BROWSER === 'firefox' ? 'manifest_firefox.j
 module.exports = {
   entry: {
     popup: './src/popup/index.js',
-    logtimeContentScript: './src/contentScript/logtime.js',
     slotsContentScript: './src/contentScript/slots.js',
     pictureContentScript: './src/contentScript/picture.js',
     background: './src/background.js',
@@ -17,6 +16,7 @@ module.exports = {
   output: {
     path: path.resolve(__dirname, 'dist'),
     filename: '[name].bundle.js',
+    clean: true,
   },
   module: {
     rules: [
@@ -24,10 +24,6 @@ module.exports = {
         test: /\.jsx?$/,
         exclude: /node_modules/,
         use: 'babel-loader',
-      },
-      {
-        test: /\.css$/,
-        use: ['style-loader', 'css-loader'],
       },
     ],
   },
