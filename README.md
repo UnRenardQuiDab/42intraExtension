@@ -1,3 +1,6 @@
+> [!WARNING]
+> To update the Firefox extension, remove the existing extension and download and install it again from the [latest release](https://github.com/UnRenardQuiDab/42intraExtension/releases/latest).
+
 # 42 Intra Tools
 
 A standalone browser extension that enhances supported 42 Intra pages. No separate extension account or OAuth login is required; sign in to Intra in your browser to access authenticated website data.
