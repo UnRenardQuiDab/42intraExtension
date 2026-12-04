@@ -5,7 +5,7 @@ const webpack = require('webpack');
 
 const manifestFileName = process.env.BROWSER === 'firefox' ? 'manifest_firefox.json' : 'manifest_chrome.json';
 
-module.exports = {
+module.exports = (_env, argv) => ({
   entry: {
     popup: './src/popup/index.js',
     slotsContentScript: './src/contentScript/slots.js',
@@ -23,7 +23,7 @@ module.exports = {
       {
         test: /\.jsx?$/,
         exclude: /node_modules/,
-        use: 'babel-loader',
+        use: { loader: 'babel-loader', options: { envName: argv.mode || 'production' } },
       },
     ],
   },
@@ -46,4 +46,4 @@ module.exports = {
   resolve: {
     extensions: ['.js', '.jsx'],
   },
-};
+});

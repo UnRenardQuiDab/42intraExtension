@@ -3,6 +3,10 @@
 	  "{ec7b06f6-9fc3-4ddf-bb84-32126269d3c1}": {
 		"updates": [
 			{
+				"version": "2.0.0",
+				"update_link": "https://github.com/UnRenardQuiDab/42intraExtension/releases/download/v2.0.0/42intratools-2.0.0.xpi"
+			},
+			{
 				"version": "1.5.5",
 				"update_link": "https://github.com/UnRenardQuiDab/42intraExtension/releases/download/v1.5.5/42intratools-1.5.5.xpi"
 			},

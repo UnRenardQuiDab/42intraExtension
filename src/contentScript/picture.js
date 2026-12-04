@@ -1,5 +1,5 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { Image } from "antd";
 
 const imageSelector = '.bg-image-item, div[style*="https://cdn.intra.42.fr/users/"]';
@@ -19,12 +19,12 @@ const App = ({url}) => {
 				src={url}
 				height='100%'
 				width='100%'
-				wrapperStyle={{ borderRadius: '50%', overflow: 'hidden' }}
+				styles={{ root: { borderRadius: '50%', overflow: 'hidden' } }}
 				style={{
 					objectFit: 'cover',
 				}}
 				preview={{
-					onVisibleChange: (visible) => handlePreview(visible),
+					onOpenChange: (visible) => handlePreview(visible),
 				}}
 			/>
 		);
@@ -38,11 +38,13 @@ const addPreview = (image) => {
     const url = new URL(match[1], document.baseURI);
     if (!['http:', 'https:'].includes(url.protocol)) return;
     if (!image.classList.contains('bg-image-item') && !url.href.startsWith('https://cdn.intra.42.fr/users/')) return;
-    if (processedImages.get(image) === url.href) return;
+    const processed = processedImages.get(image);
+    if (processed?.url === url.href) return;
     image.style.padding = '0';
     image.style.display = 'flex';
-    ReactDOM.render(<App url={url.href} />, image);
-    processedImages.set(image, url.href);
+    const root = processed?.root || createRoot(image);
+    processedImages.set(image, { url: url.href, root });
+    root.render(<App url={url.href} />);
   } catch { /* Ignore invalid image URLs. */ }
 };
 

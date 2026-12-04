@@ -1,5 +1,5 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import SlotSelector from '../slots/SlotSelector';
 import { ConfigProvider, theme } from 'antd';
 
@@ -11,5 +11,5 @@ if (actions && projectUrl && !document.getElementById('intratools-slots')) {
   root.style.cssText = 'width:100%;margin-top:2vh';
   actions.appendChild(root);
   const dark = getComputedStyle(document.body).getPropertyValue('--container-background-color');
-  ReactDOM.render(<ConfigProvider theme={{ algorithm: dark ? theme.darkAlgorithm : theme.lightAlgorithm }}><SlotSelector projectUrl={projectUrl.href} /></ConfigProvider>, root);
+  createRoot(root).render(<ConfigProvider theme={{ algorithm: dark ? theme.darkAlgorithm : theme.lightAlgorithm }}><SlotSelector projectUrl={projectUrl.href} /></ConfigProvider>);
 }

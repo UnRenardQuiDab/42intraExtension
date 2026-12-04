@@ -12,7 +12,7 @@ A standalone browser extension that enhances supported 42 Intra pages. No separa
 
 ## Build and install
 
-Use Node.js 20 and npm from the repository root:
+Use Node.js 24 and npm from the repository root:
 
 ```sh
 npm ci
